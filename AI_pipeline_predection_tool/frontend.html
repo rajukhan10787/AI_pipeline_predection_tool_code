@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Pipeline Failure Predictor</h2>
+
+<input id="cpu" placeholder="CPU"><br><br>
+<input id="memory" placeholder="Memory"><br><br>
+
+<button onclick="predict()">Predict</button>
+
+<p id="result"></p>
+
+<script>
+function predict() {
+    fetch("http://localhost:5000/predict", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            build_time: 500,
+            cpu_usage: document.getElementById("cpu").value,
+            memory_usage: document.getElementById("memory").value,
+            test_failures: 1,
+            dependency_error: 0,
+            network_error: 0,
+            disk_usage: 50,
+            retry_count: 0,
+            commit_size: 20,
+            changed_files: 5,
+            branch: 0,
+            environment: 2
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText = data.prediction;
+    });
+}
+</script>
+
+</body>
+</html>
